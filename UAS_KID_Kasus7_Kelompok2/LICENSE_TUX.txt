@@ -1,0 +1,33 @@
+Atribusi dan Pemberitahuan Lisensi Aset Uji Dummy (gambar_tux.png)
+==================================================================
+
+Nama Berkas   : gambar_tux.png
+Dimensi       : 512 x 608 piksel (RGB, 3 kanal, 933.888 byte piksel mentah)
+Ukuran Berkas : 44.952 byte
+SHA-256       : 7fa2b39fd7a34c763052748cd778dcb1bb7f2f27595cafc5ee85840cd437ddcd
+
+Asal & Atribusi Desain:
+- Karakter Tux (maskot Linux) dirancang secara asli oleh Larry Ewing
+  (lewing@isc.tamu.edu) menggunakan The GIMP (1996).
+  Izin penggunaan asli Larry Ewing menyatakan bahwa siapa pun boleh
+  menggunakan dan/atau memodifikasi gambar Tux asalkan menyertakan
+  atribusi kepada Larry Ewing dan The GIMP apabila diminta:
+  "Permission to use and/or modify this image is granted provided you
+  acknowledge me lewing@isc.tamu.edu and The GIMP if someone asks."
+  Sumber rujukan asal: https://commons.wikimedia.org/wiki/File:Tux.png
+
+- Versi ilustrasi vektor yang dirasterisasi menjadi gambar uji ini berasal
+  dari aset branding proyek Inkscape (share/branding/tux.svg):
+  https://gitlab.com/inkscape/inkscape/-/tree/master/share/branding
+
+Pemrosesan Data Uji Dummy:
+- Ilustrasi dirasterisasi pada ukuran 480 x 571 piksel dan ditempatkan
+  pada kanvas putih RGB berukuran 512 x 608 piksel agar jumlah byte
+  piksel mentah (512 * 608 * 3 = 933.888 byte) merupakan kelipatan utuh
+  ukuran blok AES 16 byte (58.368 blok).
+- Berkas yang disertakan dalam paket pengumpulan ini adalah gambar raster
+  PNG (`gambar_tux.png`) beserta berkas atribusi ini (`LICENSE_TUX.txt`);
+  berkas vektor sumber `.svg` tidak disertakan dalam arsip ZIP ini.
+- Gambar ini digunakan semata-mata sebagai data uji dummy untuk keperluan
+  akademik UAS Mata Kuliah Keamanan dan Integritas Data (Kasus 7),
+  Kelompok 2, Program Studi S1 Sains Data, FMIPA Universitas Negeri Surabaya.

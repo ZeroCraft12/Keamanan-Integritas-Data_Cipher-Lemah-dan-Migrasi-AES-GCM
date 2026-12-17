@@ -1,8 +1,8 @@
-# Audit Sistem Lama Ber-Cipher Lemah dan Migrasi ke AES-256-GCM
+# Sistem Lama Ber-Cipher Lemah dan Migrasi ke AES-256-GCM
 
-Repositori ini menyimpan seluruh berkas pengerjaan proyek Ujian Akhir Semester (UAS) mata kuliah **Keamanan dan Integritas Data** (S1 Sains Data, FMIPA, Universitas Negeri Surabaya) untuk **Kasus 7: Audit Sistem Lama yang Memakai Cipher Lemah** oleh **Kelompok 2**.
+Repositori ini menyimpan seluruh berkas pengerjaan proyek Ujian Akhir Semester (UAS) mata kuliah **Keamanan dan Integritas Data** (S1 Sains Data, FMIPA, Universitas Negeri Surabaya) untuk **Kasus 7: Sistem Lama yang Memakai Cipher Lemah** oleh **Kelompok 2**.
 
-Proyek ini mengaudit kelemahan skema kriptografi klasik (cipher Vigenère) dan mode blok deterministik (AES-256-ECB), mendemonstrasikan simulasi serangan integritas dan kerahasiaan, lalu merancang simulasi migrasi arsip ke enkripsi terautentikasi **AES-256-GCM** dengan format *envelope* dan *Associated Authenticated Data* (AAD).
+Proyek ini menganalisis kelemahan skema kriptografi klasik (cipher Vigenère) dan mode blok deterministik (AES-256-ECB), mendemonstrasikan simulasi serangan integritas dan kerahasiaan, lalu merancang simulasi migrasi arsip ke enkripsi terautentikasi **AES-256-GCM** dengan format *envelope* dan *Associated Authenticated Data* (AAD).
 
 ---
 
@@ -14,7 +14,7 @@ Proyek ini mengaudit kelemahan skema kriptografi klasik (cipher Vigenère) dan m
 | No | Nama Lengkap | NIM | Peran Utama |
 | :-: | :--- | :---: | :--- |
 | 1 | **Muhammad Irfan Pratama** | `25031554135` | Perancangan arsitektur kriptografi, implementasi inti kriptanalisis Vigenère (IoC, Kasiski, *chi-square*), serta enkripsi citra AES-ECB vs AES-GCM. |
-| 2 | **Fathan Faqrurozi** | `25031554107` | Audit teknis dan keamanan kode, perluasan simulasi serangan (*ECB block-swap*, *wrong-key*/*wrong-nonce*, *nonce-reuse* GCM, *tampering* pasca-migrasi), verifikasi reproduktibilitas, dan pengemasan paket pengumpulan. |
+| 2 | **Fathan Faqrurozi** | `25031554107` | Pengujian teknis dan keamanan kode, perluasan simulasi serangan (*ECB block-swap*, *wrong-key*/*wrong-nonce*, *nonce-reuse* GCM, *tampering* pasca-migrasi), verifikasi reproduktibilitas, dan pengemasan paket pengumpulan. |
 | 3 | **Najwan Farhan Kusuma** | `25031554045` | Analisis kasus dan model ancaman, formulasi matematis IoC, Kasiski, AES-ECB, dan CTR/GHASH, serta penyelarasan tata bahasa EYD V. |
 | 4 | **Ariq Yusran** | `25031554070` | Implementasi simulasi migrasi arsip (`GCMKeyContext`, *canonical JSON AAD*, serialisasi *envelope*), diagram alur data/kunci, dan penyusunan pembahasan hasil pengujian. |
 | 5 | **Renaldo Agatha Sugiono** | `25031554211` | Analisis keterbatasan dan rencana migrasi produksi, kesimpulan, penataan daftar pustaka IEEE, penyusunan dokumentasi paket, serta finalisasi laporan PDF. |
@@ -36,7 +36,7 @@ Project KID UAS/
 ├── _.jpeg                                                        # Aset referensi/lampiran kerja
 ├── UAS_KID_Kasus7_Kelompok2.zip                                  # Arsip pengumpulan final
 └── UAS_KID_Kasus7_Kelompok2/                                     # Paket final siap eksekusi
-    ├── UAS_KID_Kasus7_Kelompok2_Audit.ipynb                      # Notebook audit & simulasi migrasi
+    ├── UAS_KID_Kasus7_Kelompok2_Audit.ipynb                      # Notebook pengujian & simulasi migrasi
     ├── UAS_KID_Kasus7_Kelompok2_Laporan.pdf                      # Laporan akhir final (PDF)
     ├── UAS_KID_Kasus7_Kelompok2_Laporan.docx                     # Laporan akhir final (DOCX)
     ├── README.md                                                 # Panduan khusus paket pengumpulan
@@ -53,7 +53,7 @@ Notebook final [`UAS_KID_Kasus7_Kelompok2_Audit.ipynb`](UAS_KID_Kasus7_Kelompok2
 
 1. **Penyiapan Aset Sintetis:** Korpus teks Bahasa Indonesia sintetis (2.269 karakter) dan citra uji `gambar_tux.png` dengan verifikasi hash SHA-256.
 2. **Kriptanalisis Vigenère Klasik:** Estimasi panjang kunci menggunakan *Index of Coincidence* (IoC) dan metode Kasiski, pemulihan karakter kunci melalui analisis frekuensi *chi-square*, serta uji sensitivitas pada teks pendek (500 karakter) dan kunci 8 huruf.
-3. **Audit Enkripsi Citra (AES-256-ECB vs AES-256-GCM):** Perbandingan kebocoran pola struktural pada blok 16-byte mode ECB terhadap keluaran acak mode GCM, analisis distribusi blok identik, dan pengukuran waktu eksekusi.
+3. **Analisis Enkripsi Citra (AES-256-ECB vs AES-256-GCM):** Perbandingan kebocoran pola struktural pada blok 16-byte mode ECB terhadap keluaran acak mode GCM, analisis distribusi blok identik, dan pengukuran waktu eksekusi.
 4. **Simulasi Serangan dan Pengujian Integritas:** Uji *bit-flip* pada ciphertext, serangan *ECB block-swap*, pengujian *wrong-key* dan *wrong-nonce*, simulasi dampak *nonce-reuse* pada AES-GCM (kebocoran XOR *keystream*), serta penolakan manipulasi (*tampering*) melalui `InvalidTag`.
 5. **Simulasi Migrasi ke Format Envelope AEAD:** Migrasi arsip teks dan citra lama ke format *envelope* AES-256-GCM menggunakan `GCMKeyContext` (nonce 96-bit deterministik unik per pesan), metadata `AAD` berformat JSON kanonis, serialisasi *envelope* (`versi`, `ID kunci`, `nonce`, `AAD`, `ciphertext`, `tag autentikasi 128-bit`), dan verifikasi integritas pasca-migrasi.
 

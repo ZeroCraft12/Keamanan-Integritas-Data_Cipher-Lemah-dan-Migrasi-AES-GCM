@@ -1,0 +1,8 @@
+# Python 3.10+
+# Mirrors UAS_KID_Kasus7_Kelompok2/requirements.txt
+cryptography>=42.0.0
+numpy>=1.26.0
+pandas>=2.1.0
+matplotlib>=3.8.0
+Pillow>=10.0.0
+jupyter>=1.0.0

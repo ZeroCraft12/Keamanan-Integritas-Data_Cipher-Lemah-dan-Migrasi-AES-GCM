@@ -1,13 +1,63 @@
-# Python / Jupyter
+# Python / Jupyter caches and build artifacts
 __pycache__/
 *.py[cod]
+*$py.class
 .ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
 .venv/
 venv/
+env/
+ENV/
 
-# OS / Editor
+# Secrets, credentials, keys, and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*credentials*.json
+*.token
+.netrc
+.pypirc
+
+# Local ML / data science logs and artifacts
+mlruns/
+wandb/
+*.log
+
+# OS, editor, and Office temporary files
 .DS_Store
 Thumbs.db
 desktop.ini
 *.tmp
+*.bak
+*.swp
 ~$*.docx
+~$*.xlsx
+~$*.pptx
+.vscode/
+.idea/
+
+# Local internal working docs and study guide (root-anchored)
+/DESIGN.md
+/crowdstrike-DESIGN.md
+/panduan_belajar_kid_uas.html
+/panduan_assets/
+
+# Large rendered presentation decks excluded from Git tracking (root-anchored)
+/presentation/UAS_KID_Kasus7_Kelompok2_Presentasi.html
+/presentation/UAS_KID_Kasus7_Kelompok2_Presentasi.pdf
